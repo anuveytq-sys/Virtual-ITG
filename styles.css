@@ -2,3 +2,8 @@
 
 /* Compact plane-confidence readout: keep detection unobtrusive. */
 .hud-br #surfaceReadout{font-size:10px;letter-spacing:.11em;color:#73eaff;text-shadow:0 0 12px rgba(70,220,255,.65)}
+
+/* Minimal scan mode: only the plane percentage remains visible. */
+body.plane-scan-minimal .hud-tl,body.plane-scan-minimal .hud-tr,body.plane-scan-minimal .hud-bl,body.plane-scan-minimal .hud-br #handReadout{display:none}
+body.plane-scan-minimal .hud-br{right:16px;bottom:16px}
+body.plane-scan-minimal .hud-br #surfaceReadout{font-size:14px;letter-spacing:.12em;color:#8cecff;text-shadow:0 0 16px rgba(70,220,255,.8)}
