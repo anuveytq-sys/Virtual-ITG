@@ -39,6 +39,19 @@ jobs:
         with:
           path: .
 
+      - name: Check whether this is the latest main commit
+        id: freshness
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: branch } = await github.rest.repos.getBranch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              branch: 'main'
+            });
+            core.setOutput('is_latest', branch.commit.sha === context.sha ? 'true' : 'false');
+
       - name: Deploy to GitHub Pages
         id: deployment
+        if: steps.freshness.outputs.is_latest == 'true'
         uses: actions/deploy-pages@v4
