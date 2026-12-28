@@ -1,103 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#070b14">
-  <meta name="description" content="VIRTUAL-ITG — a hand-controlled reality physics laboratory.">
-  <title>VIRTUAL-ITG | Reality Physics Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050a12"><meta name="description" content="VIRTUAL-ITG immersive reality physics laboratory">
+<title>VIRTUAL-ITG · Reality Physics Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="VIRTUAL-ITG home"><span class="brand-mark">V</span><span>VIRTUAL<span class="brand-dash">-</span>ITG<small>REALITY PHYSICS LAB</small></span></a>
-    <nav class="topnav" aria-label="Main navigation">
-      <a class="active" href="#lab">LAB</a><a href="#workshop">WORKSHOP</a><a href="#departments">DEPARTMENTS</a>
-    </nav>
-    <div class="top-actions"><span class="status-dot"></span><span id="systemStatus">SYSTEM READY</span><button class="icon-button" id="helpButton" aria-label="Help">?</button></div>
-  </header>
-
-  <main class="shell">
-    <section class="hero">
-      <div><div class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE PHYSICS ENVIRONMENT / BUILD 001</div>
-        <h1>Reality is your<br><span>playground.</span></h1>
-        <p class="hero-copy">Build physical systems. Bring them into your space. Control every interaction with your hands.</p>
-      </div>
-      <div class="hero-side"><div class="hero-stat"><strong>HAND</strong><span>FIRST CONTROL</span></div><div class="hero-stat"><strong>3D + AR</strong><span>DUAL EXPERIENCE</span></div><div class="hero-stat"><strong>PHYSICS</strong><span>DRIVEN MODELS</span></div></div>
-    </section>
-
-    <section class="workspace" id="lab">
-      <aside class="panel workshop-panel" id="workshop">
-        <div class="panel-heading"><div><span class="section-index">01 / LIBRARY</span><h2>Workshop</h2></div><span class="tiny-count">OBJECTS <b id="objectCount">06</b></span></div>
-        <div class="search-wrap"><span>⌕</span><input id="objectSearch" type="search" placeholder="Search objects…" aria-label="Search workshop objects"></div>
-        <div class="category-tabs" id="categoryTabs"><button class="selected" data-category="all">ALL</button><button data-category="space">SPACE</button><button data-category="machines">MACHINES</button><button data-category="tools">TOOLS</button></div>
-        <div class="object-grid" id="objectGrid">
-          <button class="object-card selected" data-object="rocket" data-category="space"><span class="object-art rocket-art">↟</span><span>Launch vehicle</span><small>SPACE / 01</small></button>
-          <button class="object-card" data-object="satellite" data-category="space"><span class="object-art satellite-art">✣</span><span>Satellite</span><small>SPACE / 02</small></button>
-          <button class="object-card" data-object="rover" data-category="space"><span class="object-art rover-art">◈</span><span>Planetary rover</span><small>SPACE / 03</small></button>
-          <button class="object-card" data-object="car" data-category="machines"><span class="object-art car-art">▰</span><span>Vehicle</span><small>AUTO / 01</small></button>
-          <button class="object-card" data-object="gear" data-category="machines"><span class="object-art gear-art">⚙</span><span>Gear assembly</span><small>MECH / 01</small></button>
-          <button class="object-card" data-object="arm" data-category="tools"><span class="object-art arm-art">⌁</span><span>Holo arm</span><small>ROBOTICS / 01</small></button>
-        </div>
-        <div class="workshop-hint"><span class="hint-icon">✦</span><span>SELECT AN OBJECT, THEN PINCH IN THE VIEWPORT TO GRAB IT.</span></div>
-      </aside>
-
-      <section class="viewport-panel panel">
-        <div class="viewport-top"><div><span class="section-index">02 / LIVE ENVIRONMENT</span><h2>Simulation viewport</h2></div><div class="viewport-tools"><button class="tool-button active" id="mode3d">3D SPACE</button><button class="tool-button" id="modeAr">CAMERA / AR</button><button class="tool-button" id="fullscreenButton" aria-label="Fullscreen">⛶</button></div></div>
-        <div class="viewport" id="viewport">
-          <div class="viewport-grid"></div><div class="axis axis-x"></div><div class="axis axis-y"></div>
-          <video id="cameraVideo" autoplay muted playsinline></video>
-          <canvas id="threeCanvas" aria-label="Interactive 3D simulation viewport"></canvas>
-          <div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-symbol">◎</div><strong>YOUR LAB, YOUR SPACE</strong><span>Enable your camera to begin hand tracking and AR-style interaction.</span><button class="primary-button" id="enableCamera">ENABLE CAMERA <span>↗</span></button><small>Camera stays on this device. Video is not recorded or uploaded by this starter app.</small></div>
-          <div class="tracking-reticle" id="trackingReticle"><span></span></div>
-          <div class="viewport-label label-tl"><span class="live-dot"></span><span id="viewportMode">VIRTUAL ENVIRONMENT</span></div>
-          <div class="viewport-label label-tr">XYZ / WORLD SPACE</div>
-          <div class="viewport-label label-bl"><span id="trackingStatus">HAND TRACKING OFF</span></div>
-          <div class="viewport-label label-br" id="fpsLabel">RENDER READY</div>
-          <div class="camera-error" id="cameraError" role="status"></div>
-        </div>
-        <div class="viewport-footer"><div class="selected-object"><span class="mini-object">◇</span><div><small>SELECTED OBJECT</small><strong id="selectedObjectName">Launch vehicle</strong></div></div><div class="gesture-legend"><span><i class="gesture-dot pinch"></i> PINCH / GRAB</span><span><i class="gesture-dot both"></i> TWO HANDS / SCALE</span><span><i class="gesture-dot move"></i> MOVE / ROTATE</span></div><button class="reset-button" id="resetScene">↺ RESET</button></div>
-      </section>
-
-      <aside class="panel control-panel">
-        <div class="panel-heading"><div><span class="section-index">03 / INPUT SYSTEM</span><h2>Hand controls</h2></div><span class="tracking-pill" id="trackingPill">OFFLINE</span></div>
-        <div class="camera-card"><div class="camera-card-icon">⌖</div><div><strong>Camera tracking</strong><span id="cameraCardText">Waiting for permission</span></div><button class="switch" id="cameraSwitch" aria-label="Enable camera"><span></span></button></div>
-        <div class="control-divider"></div>
-        <div class="control-block"><div class="control-title"><span>GESTURE MAP</span><span class="subtle">DEFAULT</span></div>
-          <div class="gesture-row"><span class="gesture-icon">👌</span><div><b>Pinch</b><small>Grab / release object</small></div><span class="gesture-state" id="pinchState">IDLE</span></div>
-          <div class="gesture-row"><span class="gesture-icon">↔</span><div><b>Two-hand distance</b><small>Resize selected object</small></div><span class="gesture-state" id="scaleState">IDLE</span></div>
-          <div class="gesture-row"><span class="gesture-icon">✋</span><div><b>Open palm</b><small>Pause / release interaction</small></div><span class="gesture-state">READY</span></div>
-          <div class="gesture-row"><span class="gesture-icon">☝</span><div><b>Point</b><small>Move pointer / select</small></div><span class="gesture-state">READY</span></div>
-        </div>
-        <div class="control-divider"></div>
-        <div class="control-block"><div class="control-title"><span>ROBOTIC ARM</span><span class="subtle">HOLOGRAPHIC</span></div>
-          <div class="arm-preview"><div class="arm-glow"></div><div class="arm-lines"><i></i><i></i><i></i><i></i></div><span>V-ARM / PROTOTYPE</span></div>
-          <div class="arm-actions"><button id="fitArm">FIT TO HAND</button><button id="armMode">ARM OFF</button></div>
-          <p class="micro-note">Virtual articulated interface. No physical device is connected.</p>
-        </div>
-        <div class="control-divider"></div>
-        <div class="control-block system-readout"><div class="control-title"><span>SESSION TELEMETRY</span><span class="live-tag">LIVE</span></div><div><span>TRACKED HANDS</span><b id="handCount">00</b></div><div><span>ACTIVE GESTURE</span><b id="activeGesture">—</b></div><div><span>OBJECT SCALE</span><b id="objectScale">1.00×</b></div></div>
-      </aside>
-    </section>
-
-    <section class="lower-grid" id="departments">
-      <div class="panel departments-panel"><div class="panel-heading"><div><span class="section-index">04 / EXPLORE</span><h2>Simulation departments</h2></div><span class="tiny-count">MORE MODULES IN DEVELOPMENT</span></div><div class="department-grid">
-        <button class="department-card"><span>01</span><b>Spaceflight</b><small>ROCKETS · ORBITS · LANDING</small><i>↗</i></button>
-        <button class="department-card"><span>02</span><b>Automotive</b><small>GRIP · MOTION · SAFETY</small><i>↗</i></button>
-        <button class="department-card"><span>03</span><b>Aerodynamics</b><small>LIFT · DRAG · FLOW</small><i>↗</i></button>
-        <button class="department-card"><span>04</span><b>Mechanical</b><small>GEARS · ROBOTICS · MOTION</small><i>↗</i></button>
-        <button class="department-card"><span>05</span><b>Electromagnetism</b><small>CIRCUITS · FIELDS · MOTORS</small><i>↗</i></button>
-        <button class="department-card"><span>06</span><b>Earth systems</b><small>SEISMIC · FLUIDS · CLIMATE</small><i>↗</i></button>
-      </div></div>
-      <div class="panel physics-panel"><div class="panel-heading"><div><span class="section-index">05 / MODEL MONITOR</span><h2>Physics monitor</h2></div><span class="live-tag">PREVIEW</span></div><div class="equation"><small>NEWTON'S SECOND LAW</small><strong>F = m × a</strong><span>Net force determines acceleration.</span></div><div class="readout-grid"><div><small>MASS</small><b id="massReadout">—</b></div><div><small>VELOCITY</small><b id="velocityReadout">0.0 m/s</b></div><div><small>ACCELERATION</small><b id="accelReadout">0.0 m/s²</b></div><div><small>SIM TIME</small><b id="timeReadout">00:00</b></div></div><div class="model-note">Physics values will populate as validated simulation modules are added. This starter viewport is an interaction foundation, not a flight-certified or engineering-grade solver.</div></div>
-    </section>
-    <footer><span>VIRTUAL-ITG <b> / </b> REALITY PHYSICS LAB</span><span>BUILT FOR CURIOSITY. GROUNDED IN PHYSICS.</span><span>CAMERA DATA STAYS LOCAL IN THIS BUILD.</span></footer>
+<div id="app">
+  <header class="topbar"><a class="brand" href="./"><b>V</b><span>VIRTUAL-ITG<small>REALITY PHYSICS LAB</small></span></a><div class="top-status"><i></i><span id="systemStatus">AR SYSTEM STANDBY</span></div><div class="top-actions"><button class="mini-btn" id="helpButton">HELP</button><button class="mini-btn" id="fullscreenButton">FULLSCREEN</button></div></header>
+  <main id="stage">
+    <video id="cameraVideo" autoplay muted playsinline></video><canvas id="threeCanvas"></canvas><canvas id="handCanvas"></canvas>
+    <div class="reticle" id="reticle"><i></i></div>
+    <div class="center-message" id="centerMessage"><div class="orb">◎</div><p class="eyebrow">REALITY PHYSICS ENVIRONMENT</p><h1>Bring physics<br><em>into your space.</em></h1><p class="intro">Point your camera at a clear, flat table or surface. The workshop will appear only after a supported AR surface is detected.</p><button class="primary" id="startButton">INITIALISE AR <span>↗</span></button><small id="compatibility">Surface detection requires a WebXR AR-compatible browser and device.</small></div>
+    <div class="hud hud-tl"><span class="live-dot"></span><b id="viewLabel">REALITY SCAN</b><small id="surfaceStatus">WAITING FOR AR SESSION</small></div>
+    <div class="hud hud-tr"><b id="fpsLabel">-- FPS</b><small id="trackingLabel">HAND SYSTEM IDLE</small></div>
+    <div class="hud hud-bl"><b>VIRTUAL-ITG / LAB 001</b><small id="gestureLabel">NO ACTIVE GESTURE</small></div>
+    <div class="hud hud-br"><b id="handReadout">HANDS 00</b><small id="surfaceReadout">SURFACE NOT LOCKED</small></div>
+    <section class="float-panel library hidden" id="libraryPanel"><div class="panel-head"><div><small>01 / WORKSHOP</small><b>Object library</b></div><button class="close-btn" data-close="libraryPanel">×</button></div><input id="objectSearch" placeholder="Find an object…" aria-label="Find an object"><div class="object-list" id="objectList"><button data-object="rocket"><b>↟</b><span>Launch vehicle<small>SPACE / ORBITAL</small></span></button><button data-object="satellite"><b>✣</b><span>Satellite<small>SPACE / SYSTEMS</small></span></button><button data-object="rover"><b>◈</b><span>Planetary rover<small>SPACE / MOBILITY</small></span></button><button data-object="car"><b>▰</b><span>Vehicle<small>AUTOMOTIVE / DYNAMICS</small></span></button><button data-object="gear"><b>⚙</b><span>Gear assembly<small>MECHANICAL / MOTION</small></span></button><button data-object="arm"><b>⌁</b><span>Holographic arm<small>ROBOTICS / INTERACTION</small></span></button></div><p class="hint">Select an object, then pinch to grab and move it.</p></section>
+    <section class="float-panel hand-panel hidden" id="handPanel"><div class="panel-head"><div><small>02 / INPUT</small><b>Five-finger tracking</b></div><button class="close-btn" data-close="handPanel">×</button></div><div class="hand-preview"><svg viewBox="0 0 160 104" aria-label="Five finger hand tracking illustration"><g class="hand-lines"><path d="M78 88 L78 61 L53 38 L40 19 M78 61 L66 27 L63 8 M78 61 L83 21 L84 3 M78 61 L101 29 L109 13 M78 61 L119 47 L137 39 M78 88 L101 91"/></g><g class="hand-dots"><circle cx="78" cy="88" r="4"/><circle cx="78" cy="61" r="4"/><circle cx="53" cy="38" r="3"/><circle cx="40" cy="19" r="3"/><circle cx="66" cy="27" r="3"/><circle cx="63" cy="8" r="3"/><circle cx="83" cy="21" r="3"/><circle cx="84" cy="3" r="3"/><circle cx="101" cy="29" r="3"/><circle cx="109" cy="13" r="3"/><circle cx="119" cy="47" r="3"/><circle cx="137" cy="39" r="3"/></g></svg><div><b id="handQuality">AWAITING HANDS</b><small>21 landmarks per hand · 5 finger chains</small></div></div><div class="metric"><span>HANDS DETECTED</span><b id="handCount">0 / 2</b></div><div class="metric"><span>ACTIVE GESTURE</span><b id="activeGesture">—</b></div><div class="metric"><span>LANDMARK SMOOTHING</span><b id="smoothState">ADAPTIVE</b></div><div class="gesture-help"><span>🤏 PINCH · GRAB / RELEASE</span><span>✋ OPEN · PAUSE</span><span>☝ POINT · AIM</span><span>↔ TWO HANDS · SCALE / ROTATE</span></div></section>
+    <section class="float-panel tools-panel hidden" id="toolsPanel"><div class="panel-head"><div><small>03 / LAB CONTROLS</small><b>Workspace tools</b></div><button class="close-btn" data-close="toolsPanel">×</button></div><button class="wide-btn" id="armButton">ENABLE HOLOGRAPHIC ARM</button><button class="wide-btn" id="resetButton">RESET OBJECT</button><div class="metric"><span>SELECTED OBJECT</span><b id="selectedName">None</b></div><div class="metric"><span>OBJECT SCALE</span><b id="scaleReadout">1.00×</b></div><div class="metric"><span>ANCHOR</span><b id="anchorReadout">NOT PLACED</b></div><p class="hint">The arm is a virtual visual prototype, not a physical wearable robot.</p></section>
+    <section class="float-panel physics-panel hidden" id="physicsPanel"><div class="panel-head"><div><small>04 / MODEL MONITOR</small><b>Physics telemetry</b></div><button class="close-btn" data-close="physicsPanel">×</button></div><div class="equation">F = m × a<small>Newton's second law</small></div><div class="metric"><span>SIMULATION STATE</span><b id="simState">READY</b></div><div class="metric"><span>FRAME RATE</span><b id="simFps">—</b></div><p class="hint">Numerical simulation modules will populate this panel when added. Visual placement is not an engineering solver.</p></section>
+    <nav class="corner-dock"><button data-panel="libraryPanel" aria-label="Workshop">LIBRARY</button><button data-panel="handPanel" aria-label="Hand tracking">HANDS</button><button data-panel="toolsPanel" aria-label="Tools">TOOLS</button><button data-panel="physicsPanel" aria-label="Physics monitor">PHYSICS</button></nav>
+    <div class="ar-confirm hidden" id="arConfirm"><span><i></i> HORIZONTAL SURFACE DETECTED</span><button id="anchorButton">CREATE WORKSHOP TABLE</button></div>
+    <div class="toast" id="toast" role="status"></div>
   </main>
-  <dialog id="helpDialog"><div class="dialog-head"><span class="section-index">QUICK GUIDE</span><button id="closeHelp" class="icon-button">×</button></div><h2>Hands on. Physics in motion.</h2><p>Enable your camera to request permission and initialise local hand tracking. Pinch to grab the selected object. Use two visible hands to scale it. Select a workshop item to change the object in the viewport.</p><p>Camera access requires HTTPS or localhost and your permission. This starter app does not record or upload camera video.</p></dialog>
-  <script type="module" src="./app.js"></script>
-</body>
-</html>
+</div>
+<dialog id="helpDialog"><div class="panel-head"><b>VIRTUAL-ITG QUICK GUIDE</b><button class="close-btn" id="closeHelp">×</button></div><p>Move the camera slowly across a well-lit, flat table. When the AR system finds a stable horizontal surface, confirm it to place the virtual workshop. If your browser does not support WebXR AR hit testing, true automatic table detection cannot run on that device.</p><p>On supported XR hand-tracking devices, all five finger chains are drawn from tracked joints. On camera-only devices, the hand model can be tracked, but it cannot be combined with true WebXR surface anchoring in this build.</p></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
