@@ -46,7 +46,7 @@ final class VirtualITGARKitHost: UIViewController, ARSCNViewDelegate, WKScriptMe
             return
         }
         let configuration = ARWorldTrackingConfiguration()
-        configuration.planeDetection = [.horizontal]
+        configuration.planeDetection = [.horizontal, .vertical]
         configuration.environmentTexturing = .automatic
         arView.session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
     }
@@ -76,7 +76,7 @@ final class VirtualITGARKitHost: UIViewController, ARSCNViewDelegate, WKScriptMe
 
         let plane = frame.anchors
             .compactMap { $0 as? ARPlaneAnchor }
-            .first { $0.alignment == .horizontal && $0.extent.x >= 0.18 && $0.extent.z >= 0.18 }
+            .first { $0.extent.x >= 0.18 && $0.extent.z >= 0.18 }
 
         if let plane {
             if activePlane?.identifier == plane.identifier {
