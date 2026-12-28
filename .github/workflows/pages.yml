@@ -13,8 +13,8 @@ permissions:
   pages: write
   id-token: write
 
-# Give every run its own concurrency group. This prevents a newer push from
-# cancelling an older deployment run or replacing it in a shared pending slot.
+# Serialize Pages deployments. An active deployment is not cancelled; if several
+# pushes queue while it runs, GitHub keeps the newest pending source revision.
 concurrency:
   group: pages-${{ github.repository }}
   cancel-in-progress: false
@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      - name: Validate JavaScript syntax
+        run: node --check app.js
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
