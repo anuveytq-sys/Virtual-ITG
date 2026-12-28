@@ -150,7 +150,7 @@ export class CameraSurfaceDetector {
         best = { nx, ny, nz, inliers };
       }
     }
-    if (!best || bestCount < Math.max(90, points.length * 0.12)) return null;
+    if (!best || bestCount < Math.max(75, points.length * 0.10)) return null;
 
     const us = best.inliers.map(p => p.u);
     const vs = best.inliers.map(p => p.v);
