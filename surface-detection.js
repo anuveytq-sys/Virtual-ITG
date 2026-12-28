@@ -111,7 +111,7 @@ export class CameraSurfaceDetector {
         const raw = data[py * w + px];
         if (!Number.isFinite(raw)) continue;
         const d = Math.max(0, Math.min(1, (raw - lo) / span));
-        const z = -(0.75 + (1 - d) * 1.65);
+        const z = -1 / (0.25 + 1.5 * d);
         const nx = (px / w - 0.5) * 2 * tan * (w / h);
         const ny = (0.5 - py / h) * 2 * tan;
         points.push({
@@ -127,7 +127,7 @@ export class CameraSurfaceDetector {
       seed = (seed * 1664525 + 1013904223) >>> 0;
       return seed % points.length;
     };
-    const threshold = 0.018;
+    const threshold = 0.035;
     for (let iteration = 0; iteration < 220; iteration++) {
       const a = points[randomIndex()];
       const b = points[randomIndex()];
