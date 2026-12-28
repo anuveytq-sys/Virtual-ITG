@@ -58,8 +58,10 @@ export class CameraSurfaceDetector {
     this.busy = true;
     try {
       this.canvas.width = 320;
-      this.canvas.height = 240;
-      this.ctx.drawImage(this.video, 0, 0, 320, 240);
+      const sourceWidth = this.video.videoWidth || 4;
+      const sourceHeight = this.video.videoHeight || 3;
+      this.canvas.height = Math.max(160, Math.round(320 * sourceHeight / sourceWidth));
+      this.ctx.drawImage(this.video, 0, 0, this.canvas.width, this.canvas.height);
       const image = this.RawImage.fromCanvas(this.canvas);
       const output = await this.estimator(image);
       const candidate = this.fitPlane(output);
