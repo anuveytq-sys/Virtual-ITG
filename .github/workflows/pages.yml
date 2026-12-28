@@ -16,7 +16,7 @@ permissions:
 # Give every run its own concurrency group. This prevents a newer push from
 # cancelling an older deployment run or replacing it in a shared pending slot.
 concurrency:
-  group: pages-${{ github.run_id }}
+  group: pages-${{ github.repository }}
   cancel-in-progress: false
 
 jobs:
